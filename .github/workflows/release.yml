@@ -112,11 +112,11 @@ jobs:
     - name: Set up QEMU
       uses: docker/setup-qemu-action@v4.4.0
       with:
-        image: tonistiigi/binfmt:qemu-v8.1.5
+        image: tonistiigi/binfmt:qemu-v10.2.3
       if: runner.os == 'Linux' && matrix.emulation == 'qemu'
 
     - name: Build wheels
-      uses: pypa/cibuildwheel@v4.3
+      uses: pypa/cibuildwheel@v4.4
       env:
         CIBW_ARCHS: "${{ matrix.arch }}"
         # restrict to a single Python version as wheel does not depend on Python:
