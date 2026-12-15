@@ -45,13 +45,14 @@ jobs:
           - os: ubuntu-latest
             platform: "manylinux"
             arch: "x86_64"
-          - os: ubuntu-latest
+          # i686 pinned to ubuntu-24.04 until https://github.com/actions/runner-images/issues/14790 is resolved
+          - os: ubuntu-24.04
             platform: "manylinux"
             arch: "i686"
           - os: ubuntu-latest
             platform: "musllinux"
             arch: "x86_64"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             platform: "musllinux"
             arch: "i686"
           - os: ubuntu-24.04-arm
