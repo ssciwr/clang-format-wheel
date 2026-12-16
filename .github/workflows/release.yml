@@ -110,12 +110,22 @@ jobs:
         image: tonistiigi/binfmt:qemu-v10.2.3
       if: runner.os == 'Linux' && matrix.emulation == 'qemu'
 
+    # build the tablegen executables natively on the host for qemu emulated builds
+    - name: Build native tablegen executables
+      if: runner.os == 'Linux' && matrix.emulation == 'qemu'
+      run: |
+        pipx install ninja
+        ./scripts/build-native-tablegen.sh native-tools
+
     - name: Build wheels
       uses: pypa/cibuildwheel@v4.4
       env:
         CIBW_ARCHS: "${{ matrix.arch }}"
+        # path to the native tablegen executables inside the cibuildwheel container
+        LLVM_NATIVE_TOOL_DIR: "${{ matrix.emulation == 'qemu' && '/project/native-tools' || '' }}"
+        CIBW_ENVIRONMENT_PASS_LINUX: LLVM_NATIVE_TOOL_DIR
         # restrict to a single Python version as wheel does not depend on Python:
-        CIBW_BUILD: "cp311-${{ matrix.platform }}*"
+        CIBW_BUILD: "cp314-${{ matrix.platform }}*"
 
     - uses: actions/upload-artifact@v7
       with:
@@ -154,7 +164,7 @@ jobs:
       - uses: actions/setup-python@v7
         name: Install Python
         with:
-          python-version: '3.13'
+          python-version: '3.15'
 
       - uses: actions/download-artifact@v8
         with:
