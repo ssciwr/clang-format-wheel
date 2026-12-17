@@ -37,7 +37,7 @@ Source = "https://github.com/ssciwr/clang-format-wheel"
 [tool.scikit-build]
 wheel.packages = ["clang_format"]
 wheel.py-api = "py2.py3"
-cmake.version = ">=3.16.0"
+cmake.version = ">=3.20"
 ninja.version = ">=1.10.0"
 build.verbose = true
 logging.level = "DEBUG"
